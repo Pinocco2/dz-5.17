@@ -1,14 +1,17 @@
 import ContactItem from './ContactItem';
+import { usePhonebook } from '../context/PhonebookContext';
 
-export default function ContactList({ contacts, onDelete }) {
-  if (contacts.length === 0) {
-    return <p>No contacts found.</p>;
+export default function ContactList() {
+  const { filteredContacts, deleteContact } = usePhonebook();
+
+  if (filteredContacts.length === 0) {
+    return <p className="empty-message">No contacts found.</p>;
   }
 
   return (
-    <ul style={{ listStyle: 'none', padding: 0 }}>
-      {contacts.map(contact => (
-        <ContactItem key={contact.id} contact={contact} onDelete={onDelete} />
+    <ul>
+      {filteredContacts.map(contact => (
+        <ContactItem key={contact.id} contact={contact} onDelete={deleteContact} />
       ))}
     </ul>
   );

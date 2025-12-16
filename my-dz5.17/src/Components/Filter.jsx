@@ -1,10 +1,14 @@
-export default function Filter({ value, onChange }) {
+import { usePhonebook } from '../context/PhonebookContext';
+
+export default function Filter() {
+  const { filter, setFilter } = usePhonebook();
+
   return (
     <input
       className="filter-input"
       type="text"
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
+      value={filter}
+      onChange={(e) => setFilter(e.target.value)}
       placeholder="Search contacts..."
     />
   );

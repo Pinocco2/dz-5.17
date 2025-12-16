@@ -1,21 +1,28 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { usePhonebook } from '../context/PhonebookContext';
 
-export default function ContactForm({ onAdd }) {
+export default function ContactForm() {
   const [name, setName] = useState('');
   const [number, setNumber] = useState('');
+  const { addContact } = usePhonebook();
+  const nameInputRef = useRef(null); 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (name.trim() && number.trim()) {
-      onAdd(name.trim(), number.trim());
+    if (!name.trim() || !number.trim()) return;
+
+    const added = await addContact(name.trim(), number.trim());
+    if (added) {
       setName('');
       setNumber('');
+      nameInputRef.current.focus(); 
     }
   };
 
   return (
     <form onSubmit={handleSubmit}>
       <input
+        ref={nameInputRef} 
         type="text"
         name="name"
         pattern="^[a-zA-Zа-яА-Я]+(([' -][a-zA-Zа-яА-Я ])?[a-zA-Zа-яА-Я]*)*$"
